@@ -29,17 +29,28 @@ public class CategoryService {
     }
 
     public boolean update(Category category){
-        Optional<Category> categoryFind = findById(category.getId());
-        if (categoryFind.isPresent()) {
+        Optional<Category> categoryFindLabel = findByLabel(category.getLabel());
+        if (categoryFindLabel.isPresent()) {
             throw new BusinessRuleException("Ce libellé existe déjà");
         }
+
+        Optional<Category> categoryFind = findById(category.getId());
+        if (categoryFind.isEmpty()){
+            throw new BusinessRuleException("Cette catégorie n'existe pas");
+        }
+
         return categoryDaoImpl.update(category);
     }
 
 
     public boolean delete(Integer categoryId) {
+        Optional<Category> categoryFind = findById(categoryId);
+        if (categoryFind.isEmpty()){
+            throw new BusinessRuleException("Cette catégorie n'existe pas");
+        }
+
         if (countBooksByCategory(categoryId) > 0){
-            throw new BusinessRuleException("Cette categorie contient des livres");
+            throw new BusinessRuleException("Cette catégorie contient des livres");
         }
         return categoryDaoImpl.delete(categoryId);
     }

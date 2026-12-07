@@ -65,7 +65,7 @@ public class CategoryDaoImpl implements CategoryDao{
     public Optional<Category> findById(Integer categoryId) {
         String sql = "SELECT * FROM category WHERE id = ?";
         try (Connection cnx = DatabaseConnection.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql);) {
+             PreparedStatement ps = cnx.prepareStatement(sql)) {
             ps.setInt(1, categoryId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -82,9 +82,9 @@ public class CategoryDaoImpl implements CategoryDao{
     //RECHERCHE D'UNE CATEGORIE PAR LABEL
     @Override
     public Optional<Category> findByLabel(String label) {
-        String sql = "SELECT * FROM category WHERE label = ?";
+        String sql = "SELECT * FROM category WHERE LOWER(label) = LOWER(?)";
         try (Connection cnx = DatabaseConnection.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql);)
+             PreparedStatement ps = cnx.prepareStatement(sql))
         {
             ps.setString(1, label);
             try (ResultSet rs = ps.executeQuery()) {
@@ -93,7 +93,7 @@ public class CategoryDaoImpl implements CategoryDao{
                 }
             }
         } catch (SQLException e) {
-            throw new DaoException("",e);
+            throw new DaoException("Une erreur est apparue lors de la recherche",e);
         }
         return Optional.empty();
     }
@@ -105,7 +105,7 @@ public class CategoryDaoImpl implements CategoryDao{
         String sql = "SELECT * FROM category ORDER BY label";
         List<Category> categories = new ArrayList<>();
         try (Connection cnx = DatabaseConnection.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql);) {
+             PreparedStatement ps = cnx.prepareStatement(sql)) {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     categories.add(mapRow(rs));
