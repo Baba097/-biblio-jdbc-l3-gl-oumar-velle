@@ -105,12 +105,12 @@ public class CategoryDaoImpl implements CategoryDao{
         String sql = "SELECT * FROM category ORDER BY label";
         List<Category> categories = new ArrayList<>();
         try (Connection cnx = DatabaseConnection.getConnection();
-             PreparedStatement ps = cnx.prepareStatement(sql)) {
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
+             PreparedStatement ps = cnx.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+             while (rs.next()) {
                     categories.add(mapRow(rs));
-                }
-            }
+             }
             return categories;
         } catch (SQLException e) {
             throw new DaoException("Une erreur est apparue lors de la récupération des categories", e);

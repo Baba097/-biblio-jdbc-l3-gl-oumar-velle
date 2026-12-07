@@ -1,17 +1,20 @@
 package sn.isi.biblio.model;
 
 public class Student {
-    Integer id;
-    String StudentNumber;
-    String lastName;
-    String firstName;
-    String email;
-    String program;
-    String level;
+    private Integer id;
+    private String studentNumber;
+    private String lastName;
+    private String firstName;
+    private String email;
+    private String program;
+    private String level;
 
-    public Student(Integer id, String StudentNumber, String lastName, String firstName, String email, String program, String level) {
+    public Student() {}
+
+    public Student(Integer id, String studentNumber, String lastName, String firstName,
+                   String email, String program, String level) {
         this.id = id;
-        this.StudentNumber = StudentNumber;
+        this.studentNumber = studentNumber;
         this.lastName = lastName;
         this.firstName = firstName;
         this.email = email;
@@ -28,11 +31,11 @@ public class Student {
     }
 
     public String getStudentNumber() {
-        return StudentNumber;
+        return studentNumber;
     }
 
     public void setStudentNumber(String studentNumber) {
-        StudentNumber = studentNumber;
+        this.studentNumber = studentNumber;
     }
 
     public String getLastName() {
@@ -76,7 +79,9 @@ public class Student {
     }
 
     @Override
-    public String toString(){
-        return "Student [id=" + id + ", StudentNumber=" + StudentNumber + ", lastName=" + lastName + ", firstName=" + firstName + ", email=" + email + ", program=" + program + ", level=" + level + "]";
+    public String toString() {
+        return "Student [id=" + id + ", studentNumber=" + studentNumber + ", lastName=" + lastName
+                + ", firstName=" + firstName + ", email=" + email + ", program=" + program
+                + ", level=" + level + "]";
     }
 }

@@ -2,11 +2,14 @@ package sn.isi.biblio.app;
 
 
 import sn.isi.biblio.dao.category.CategoryDaoImpl;
+import sn.isi.biblio.dao.student.StudentDaoImpl;
 import sn.isi.biblio.service.CategoryService;
 import sn.isi.biblio.config.DatabaseConnection;
 import sn.isi.biblio.exceptions.BusinessRuleException;
 import sn.isi.biblio.exceptions.DaoException;
+import sn.isi.biblio.service.StudentService;
 import sn.isi.biblio.ui.CategoryMenu;
+import sn.isi.biblio.ui.StudentMenu;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -24,22 +27,23 @@ public class BiblioMain {
 
         //DAO
         CategoryDaoImpl categoryDao = new CategoryDaoImpl();
+        StudentDaoImpl studentDao = new StudentDaoImpl();
         // AuthorDaoImpl authorDao = new AuthorDaoImpl();
         // BookDaoImpl bookDao = new bookDaoImpl();
-        // StudentImpl studentDao = new studentDaoImpl();
         // LoanDaoImpl loanDao = new LoanDaoImpl();
         // StatsDaoImpl statsDao = new statsDaoImpl();
 
         //SERVICES
         CategoryService categoryService = new CategoryService(categoryDao);
+         StudentService studentService = new StudentService(studentDao);
         // AuthorService authorService = new AuthorService();
         // BookService bookService = new BookService();
-        // StudentService studentService = new StudentService();
         // LoanService loanService = new LoanService();
         // StatsService statsService = new StatsService();
 
         try (Scanner scanner = new Scanner(System.in)) {
             CategoryMenu categoryMenu = new CategoryMenu(categoryService, scanner);
+            StudentMenu studentMenu = new StudentMenu(studentService, scanner);
 
             boolean quitter = false;
             while (!quitter) {
@@ -51,7 +55,7 @@ public class BiblioMain {
                         case "1" -> categoryMenu.afficherMenu();
                         case "2" -> System.out.println("Module 2 (Auteurs) : a brancher.");
                         case "3" -> System.out.println("Module 3 (Livres) : a brancher.");
-                        case "4" -> System.out.println("Module 4 (Etudiants) : a brancher.");
+                        case "4" -> studentMenu.afficherMenu();
                         case "5" -> System.out.println("Module 5 (Emprunts) : a brancher.");
                         case "6" -> System.out.println("Module 6 (Statistiques) : a brancher.");
                         case "0" -> {
