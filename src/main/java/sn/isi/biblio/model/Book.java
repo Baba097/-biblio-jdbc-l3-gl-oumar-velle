@@ -1,22 +1,25 @@
 package sn.isi.biblio.model;
 
 public class Book {
-    Integer id;
-    String isbn;
-    String title;
-    int publicationYear;
-    String publisher;
-    int pageCount;
-    int totalCopies;
-    int availableCopies;
-    Category category;
-    Author author;
+    private Integer id;
+    private String isbn;
+    private String title;
+    private int publicationYear;
+    private String publisher;
+    private int pageCount;
+    private int totalCopies;
+    private int availableCopies;
+    private Category category;
+    private Author author;
 
-    Book(Integer id, String isbn, String title,
+
+    public Book(){}
+
+    public Book(Integer id, String isbn, String title,
          int publicationYear, String publisher,
          int pageCount, int totalCopies,
-         int availableCopies, Category category, Author author)
-    {
+         int availableCopies, Category category, Author author) {
+
         this.id = id;
         this.isbn = isbn;
         this.title = title;
