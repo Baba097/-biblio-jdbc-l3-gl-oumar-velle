@@ -4,12 +4,12 @@ import java.io.InputStream;
 import java.util.Properties;
 
 
-public class ReadProperties {
+public final class ReadProperties {
     private static final Properties properties = new Properties();
 
     static {
         try {
-            InputStream input = DatabaseConnection.class
+            InputStream input = ReadProperties.class
                     .getClassLoader()
                     .getResourceAsStream("db.properties");
 
