@@ -5,7 +5,7 @@ import sn.isi.biblio.exceptions.DaoException;
 
 import java.sql.*;
 
-public class DatabaseConnection {
+public final class DatabaseConnection {
 
     private DatabaseConnection(){
         throw new UnsupportedOperationException("Cannot instantiate DatabaseConnection");
