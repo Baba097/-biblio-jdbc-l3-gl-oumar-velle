@@ -1,8 +1,8 @@
 package sn.isi.biblio.model;
 
 public class Category {
-    Integer id;
-    String label;
+    private Integer id;
+    private String label;
 
     public Category() {}
 

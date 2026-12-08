@@ -10,16 +10,16 @@ import java.util.Optional;
 public class CategoryService {
     CategoryDaoImpl categoryDaoImpl;
 
-    private String validateAndNormalizeLabel(String label) {
-        if (label == null || label.isBlank()) {
-            throw new BusinessRuleException("Le libellé de la catégorie est obligatoire.");
-        }
-        return label.trim();
-    }
-
     //CONSTRUCTEUR
     public CategoryService(CategoryDaoImpl categoryDaoImpl) {
         this.categoryDaoImpl = categoryDaoImpl;
+    }
+
+    private String validateAndNormalizeLabel(String label) {
+        if (label == null || label.isBlank()) {
+            throw new BusinessRuleException("Le libellé" + " est obligatoire.");
+        }
+        return label.trim();
     }
 
     public Category save(String label) {
@@ -55,11 +55,15 @@ public class CategoryService {
 
 
     public Optional<Category> findById(Integer categoryId) {
+        if(categoryId == null){
+            throw new BusinessRuleException("L'id est obligatoire");
+        }
         return categoryDaoImpl.findById(categoryId);
     }
 
 
     public Optional<Category> findByLabel(String categoryLabel) {
+        categoryLabel = validateAndNormalizeLabel(categoryLabel);
         return categoryDaoImpl.findByLabel(categoryLabel);
     }
 
@@ -69,7 +73,10 @@ public class CategoryService {
     }
 
 
-    public int countBooksByCategory(int categoryId) {
+    public int countBooksByCategory(Integer categoryId) {
+        if(categoryId == null){
+            throw new BusinessRuleException("L'id est obligatoire");
+        }
         return categoryDaoImpl.countBooksByCategory(categoryId);
     }
 
