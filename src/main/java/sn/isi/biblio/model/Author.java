@@ -1,10 +1,12 @@
 package sn.isi.biblio.model;
 
 public class Author {
-    Integer id;
-    String lastName;
-    String firstName;
-    String nationality;
+    private Integer id;
+    private String lastName;
+    private String firstName;
+    private String nationality;
+
+    public Author() {}
 
     public Author(Integer id, String lastName, String firstName, String nationality){
         this.id = id;
@@ -49,5 +51,4 @@ public class Author {
     public String toString(){
         return "Author [id=" + id + ", lastName=" + lastName + ", firstName=" + firstName + ", nationality=" + nationality + "]";
     }
-
 }
