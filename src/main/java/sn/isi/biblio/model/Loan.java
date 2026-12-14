@@ -3,13 +3,16 @@ package sn.isi.biblio.model;
 import java.time.LocalDate;
 
 public class Loan {
-    Integer id;
-    Student student;
-    Book book;
-    LocalDate loanDate;
-    LocalDate dueDate;
-    LocalDate returnDate;
-    int penalty;
+    private Integer id;
+    private Student student;
+    private Book book;
+    private LocalDate loanDate;
+    private LocalDate dueDate;
+    private LocalDate returnDate;
+    private int penalty;
+
+    public Loan() {
+    }
 
     public Loan(Integer id, Student student, Book book, LocalDate loanDate, LocalDate dueDate, LocalDate returnDate, int penalty) {
         this.id = id;
